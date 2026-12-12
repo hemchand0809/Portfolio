@@ -24,19 +24,13 @@ const projects = [
     linkLabel: "Source code"
   },
   {
-    number: "03", name: "DivLens", type: "IOT · VEHICLE INTELLIGENCE",
-    description: "A working vehicle intelligence prototype combining OBD-II/CAN Bus hardware with a dashboard for diagnostics, driver behaviour, fuel monitoring, predictive maintenance and GPS tracking.",
-    tags: ["OBD-II", "CAN Bus", "Diagnostics", "Dashboard"],
-    link: null, linkLabel: "Company prototype"
-  },
-  {
-    number: "04", name: "DevChat AI", type: "AI · REAL-TIME COMMUNICATION",
+    number: "03", name: "DevChat AI", type: "AI · REAL-TIME COMMUNICATION",
     description: "An AI assistant and chat application focused on persistent conversations, real-time messaging and secure API integration, with cloud deployment experience.",
     tags: ["React", "Node.js", "REST APIs", "AWS"],
     link: null, linkLabel: "Project details"
   },
   {
-    number: "05", name: "MediConnect", type: "HEALTHCARE · VIDEO CONSULTATION",
+    number: "04", name: "MediConnect", type: "HEALTHCARE · VIDEO CONSULTATION",
     description: "A healthcare communication project using Jitsi SDK and JWT-based access for video consultation workflows, with attention to secure handling of sensitive information.",
     tags: ["Jitsi SDK", "JWT", "React", "Secure APIs"],
     link: null, linkLabel: "Project details"

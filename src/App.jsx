@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useRef } from "react";
 import { motion } from "framer-motion";
 import {
   ArrowUpRight, Github, Linkedin, Mail, Menu, X, Download, ExternalLink,
@@ -77,6 +77,27 @@ function Header() {
 }
 
 function Hero() {
+  const visualRef = useRef(null);
+
+  const handleVisualMove = (event) => {
+    const visual = visualRef.current;
+    if (!visual) return;
+    const rect = visual.getBoundingClientRect();
+    const x = (event.clientX - rect.left) / rect.width - 0.5;
+    const y = (event.clientY - rect.top) / rect.height - 0.5;
+    visual.style.setProperty("--tilt-x", `${y * -10}deg`);
+    visual.style.setProperty("--tilt-y", `${x * 14}deg`);
+    visual.style.setProperty("--glow-x", `${(x + 0.5) * 100}%`);
+    visual.style.setProperty("--glow-y", `${(y + 0.5) * 100}%`);
+  };
+
+  const resetVisual = () => {
+    const visual = visualRef.current;
+    if (!visual) return;
+    visual.style.setProperty("--tilt-x", "0deg");
+    visual.style.setProperty("--tilt-y", "0deg");
+  };
+
   return <section className="hero wrap" id="home">
     <div className="hero-copy">
       <motion.div initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .6 }}>
@@ -97,24 +118,33 @@ function Hero() {
         </div>
       </motion.div>
     </div>
-    <motion.div className="hero-visual" initial={{ opacity: 0, scale: .88 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 1, delay: .15 }}>
+    <motion.div ref={visualRef} className="hero-visual" onMouseMove={handleVisualMove} onMouseLeave={resetVisual} initial={{ opacity: 0, scale: .88 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 1, delay: .15 }}>
+      <div className="visual-aura" />
+      <div className="visual-grid" />
       <div className="visual-ring ring-one" /><div className="visual-ring ring-two" />
       <Scene />
       <div className="profile-3d" aria-label="Portrait of Sadamsetty Hemchand">
         <div className="profile-halo halo-back" />
+        <div className="profile-halo halo-mid" />
         <div className="profile-frame">
           <img src="/hemchand-profile.png" alt="Sadamsetty Hemchand" />
           <div className="profile-gloss" />
+          <div className="portrait-scan" />
         </div>
         <div className="profile-halo halo-front" />
+        <div className="orbit-ring orbit-one" />
+        <div className="orbit-ring orbit-two" />
         <div className="orbit-dot dot-a" />
         <div className="orbit-dot dot-b" />
         <div className="orbit-dot dot-c" />
+        <div className="identity-card"><small>IDENTITY</small><b>HEMCHAND</b><span>FULL STACK</span></div>
       </div>
       <div className="visual-label label-top"><span className="tiny-dot" /> BUILD / ITERATE / IMPROVE</div>
       <div className="visual-label label-bottom">CREATIVE ENGINEERING <span>✳</span></div>
       <div className="floating-chip chip-a"><Code2 size={15} /> MERN STACK</div>
       <div className="floating-chip chip-b"><Cloud size={15} /> AWS CLOUD</div>
+      <div className="corner-index index-a">A/01</div>
+      <div className="corner-index index-b">PORTFOLIO</div>
     </motion.div>
     <a href="#about" className="scroll-cue"><span /> SCROLL TO EXPLORE <ChevronDown size={14} /></a>
   </section>;

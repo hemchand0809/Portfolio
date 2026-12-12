@@ -1,0 +1,210 @@
+import React, { useState } from "react";
+import { motion } from "framer-motion";
+import {
+  ArrowUpRight, Github, Linkedin, Mail, Menu, X, Download, ExternalLink,
+  Code2, Cloud, Database, Terminal, Layers3, Cpu, MapPin, GraduationCap,
+  Award, BriefcaseBusiness, ChevronDown
+} from "lucide-react";
+import Scene from "./components/Scene";
+
+const GITHUB = "https://github.com/hemchand0809";
+const projects = [
+  {
+    number: "01", name: "DeepSlot", type: "MERN STACK · APPOINTMENT PLATFORM",
+    description: "A smart gateway for seamless preslot booking for property registration. Designed around citizen appointments, slot availability and Sub-Registrar office workflows.",
+    tags: ["React", "Node.js", "Express", "MongoDB", "JWT"],
+    link: "https://github.com/hemchand0809/DeepSlot-Clean",
+    linkLabel: "Source code"
+  },
+  {
+    number: "02", name: "Attenex", type: "REACT · STUDENT PRODUCTIVITY",
+    description: "A timetable-aware student attendance tracker with subject-wise analytics, attendance insights, and calculations for reaching or maintaining the 75% attendance threshold.",
+    tags: ["React", "JavaScript", "Vite", "Responsive UI"],
+    link: "https://github.com/hemchand0809/Attenex.App",
+    linkLabel: "Source code"
+  },
+  {
+    number: "03", name: "DivLens", type: "IOT · VEHICLE INTELLIGENCE",
+    description: "A working vehicle intelligence prototype combining OBD-II/CAN Bus hardware with a dashboard for diagnostics, driver behaviour, fuel monitoring, predictive maintenance and GPS tracking.",
+    tags: ["OBD-II", "CAN Bus", "Diagnostics", "Dashboard"],
+    link: null, linkLabel: "Company prototype"
+  },
+  {
+    number: "04", name: "DevChat AI", type: "AI · REAL-TIME COMMUNICATION",
+    description: "An AI assistant and chat application focused on persistent conversations, real-time messaging and secure API integration, with cloud deployment experience.",
+    tags: ["React", "Node.js", "REST APIs", "AWS"],
+    link: null, linkLabel: "Project details"
+  },
+  {
+    number: "05", name: "MediConnect", type: "HEALTHCARE · VIDEO CONSULTATION",
+    description: "A healthcare communication project using Jitsi SDK and JWT-based access for video consultation workflows, with attention to secure handling of sensitive information.",
+    tags: ["Jitsi SDK", "JWT", "React", "Secure APIs"],
+    link: null, linkLabel: "Project details"
+  }
+];
+
+const skills = [
+  { group: "FRONTEND", icon: Code2, items: ["React.js", "JavaScript", "HTML5", "CSS3", "Tailwind CSS"] },
+  { group: "BACKEND", icon: Terminal, items: ["Node.js", "Express.js", "REST APIs", "JWT Authentication"] },
+  { group: "DATABASE", icon: Database, items: ["MongoDB", "Mongoose"] },
+  { group: "CLOUD & TOOLS", icon: Cloud, items: ["AWS", "Git", "GitHub", "Vercel"] }
+];
+
+const reveal = {
+  hidden: { opacity: 0, y: 24 },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.65, ease: [0.22, 1, 0.36, 1] } }
+};
+
+function SectionHeading({ eyebrow, title, detail }) {
+  return <motion.div variants={reveal} initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.25 }} className="section-heading">
+    <span className="eyebrow">{eyebrow}</span>
+    <h2>{title}</h2>
+    {detail && <p>{detail}</p>}
+  </motion.div>;
+}
+
+function Header() {
+  const [open, setOpen] = useState(false);
+  const links = [["About", "#about"], ["Skills", "#skills"], ["Projects", "#projects"], ["Journey", "#journey"], ["Contact", "#contact"]];
+  return <header className="header">
+    <a className="brand" href="#home"><span className="brand-mark">H.</span><span>HEMCHAND<span className="brand-dot">.</span></span></a>
+    <button className="mobile-toggle" onClick={() => setOpen(!open)} aria-label="Toggle navigation">{open ? <X /> : <Menu />}</button>
+    <nav className={open ? "nav nav-open" : "nav"}>
+      {links.map(([label, href]) => <a key={href} href={href} onClick={() => setOpen(false)}>{label}</a>)}
+      <a className="nav-cta" href="#contact" onClick={() => setOpen(false)}>Let's talk <ArrowUpRight size={15} /></a>
+    </nav>
+  </header>;
+}
+
+function Hero() {
+  return <section className="hero wrap" id="home">
+    <div className="hero-copy">
+      <motion.div initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .6 }}>
+        <div className="availability"><span className="pulse" /> OPEN TO OPPORTUNITIES</div>
+        <p className="hero-kicker">HELLO, I'M</p>
+        <h1>Sadamsetty<br /><span>Hemchand.</span></h1>
+        <h2>Web Developer <i>·</i> Cloud Enthusiast</h2>
+        <p className="hero-description">I build thoughtful digital experiences, practical web applications and technology that solves real-world problems.</p>
+        <div className="hero-actions">
+          <a className="button primary" href="#projects">Explore my work <ArrowUpRight size={17} /></a>
+          <a className="button secondary" href="/Hemchand-Resume.pdf" target="_blank" rel="noreferrer"><Download size={16} /> Resume</a>
+        </div>
+        <div className="hero-socials">
+          <a href={GITHUB} target="_blank" rel="noreferrer" aria-label="GitHub"><Github /></a>
+          <a href="https://www.linkedin.com/" target="_blank" rel="noreferrer" aria-label="LinkedIn"><Linkedin /></a>
+          <a href="mailto:your.email@example.com" aria-label="Email"><Mail /></a>
+          <span className="social-line" /><span className="mono muted">BASED IN INDIA</span>
+        </div>
+      </motion.div>
+    </div>
+    <motion.div className="hero-visual" initial={{ opacity: 0, scale: .88 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 1, delay: .15 }}>
+      <div className="visual-ring ring-one" /><div className="visual-ring ring-two" />
+      <Scene />
+      <div className="visual-label label-top"><span className="tiny-dot" /> BUILD / ITERATE / IMPROVE</div>
+      <div className="visual-label label-bottom">CREATIVE ENGINEERING <span>✳</span></div>
+      <div className="floating-chip chip-a"><Code2 size={15} /> MERN STACK</div>
+      <div className="floating-chip chip-b"><Cloud size={15} /> AWS CLOUD</div>
+    </motion.div>
+    <a href="#about" className="scroll-cue"><span /> SCROLL TO EXPLORE <ChevronDown size={14} /></a>
+  </section>;
+}
+
+function About() {
+  return <section className="section wrap" id="about">
+    <SectionHeading eyebrow="01 / ABOUT" title={<>Developer mindset.<br /><span className="gradient-text">Real-world impact.</span></>} />
+    <div className="about-grid">
+      <motion.div variants={reveal} initial="hidden" whileInView="visible" viewport={{ once: true }} className="about-main">
+        <p className="lead">I'm a developer who enjoys turning ideas into useful, reliable applications.</p>
+        <p>My work spans web development, backend integration, cloud technologies and product prototyping. I enjoy understanding a problem end-to-end, building a clean solution and continuously improving the experience.</p>
+        <p>From appointment workflows to student productivity and connected-vehicle insights, I focus on building technology with a clear purpose.</p>
+      </motion.div>
+      <div className="about-facts">
+        <div className="fact-card"><span className="fact-icon"><Code2 /></span><div><strong>Web development</strong><small>Frontend, backend & APIs</small></div></div>
+        <div className="fact-card"><span className="fact-icon"><Cloud /></span><div><strong>Cloud technologies</strong><small>AWS & deployment workflows</small></div></div>
+        <div className="fact-card"><span className="fact-icon"><Cpu /></span><div><strong>Product thinking</strong><small>Building around real needs</small></div></div>
+      </div>
+    </div>
+  </section>;
+}
+
+function Skills() {
+  return <section className="section section-tint" id="skills"><div className="wrap">
+    <SectionHeading eyebrow="02 / TOOLKIT" title={<>Tools I use to<br /><span className="gradient-text">make things work.</span></>} detail="A practical toolkit across the application development lifecycle." />
+    <div className="skills-grid">
+      {skills.map(({ group, icon: Icon, items }, i) => <motion.div key={group} className="skill-card" variants={reveal} initial="hidden" whileInView="visible" viewport={{ once: true }} transition={{ delay: i * .08 }}>
+        <div className="skill-card-head"><span><Icon /></span><b>{group}</b><small>0{i + 1}</small></div>
+        <div className="skill-tags">{items.map(item => <span key={item}>{item}</span>)}</div>
+      </motion.div>)}
+    </div>
+  </div></section>;
+}
+
+function Projects() {
+  return <section className="section wrap" id="projects">
+    <SectionHeading eyebrow="03 / SELECTED WORK" title={<>Projects with a<br /><span className="gradient-text">purpose.</span></>} detail="A selection of applications and prototypes I've worked on." />
+    <div className="projects-list">
+      {projects.map((project, i) => <motion.article key={project.number} className="project-card" variants={reveal} initial="hidden" whileInView="visible" viewport={{ once: true, amount: .15 }}>
+        <div className="project-number">{project.number}</div>
+        <div className="project-content">
+          <span className="eyebrow">{project.type}</span>
+          <h3>{project.name}</h3>
+          <p>{project.description}</p>
+          <div className="project-tags">{project.tags.map(tag => <span key={tag}>{tag}</span>)}</div>
+        </div>
+        <div className="project-link">
+          {project.link ? <a href={project.link} target="_blank" rel="noreferrer" aria-label={`Open ${project.name}`}><ExternalLink /></a> : <span className="private-link"><Layers3 size={17} /></span>}
+          <small>{project.linkLabel}</small>
+        </div>
+      </motion.article>)}
+    </div>
+    <div className="github-banner"><div><Github /><span><b>More code on GitHub</b><small>Explore repositories and experiments.</small></span></div><a href={GITHUB} target="_blank" rel="noreferrer">Visit GitHub <ArrowUpRight size={16} /></a></div>
+  </section>;
+}
+
+function Journey() {
+  return <section className="section section-tint" id="journey"><div className="wrap">
+    <SectionHeading eyebrow="04 / THE JOURNEY" title={<>Learning is a<br /><span className="gradient-text">continuous process.</span></>} />
+    <div className="journey-grid">
+      <div className="journey-column">
+        <h3><GraduationCap /> Education</h3>
+        <div className="timeline">
+          <div className="timeline-item"><span className="timeline-dot" /><small>UNDERGRADUATE</small><h4>B.Tech — CSE (Business Systems)</h4><p>Rajeev Gandhi Memorial College of Engineering and Technology</p><b>CGPA: 8.0</b></div>
+          <div className="timeline-item"><span className="timeline-dot" /><small>DIPLOMA</small><h4>Diploma — Computer Engineering</h4><p>Sri Venkateshwara College of Engineering & Technology</p><b>75.0%</b></div>
+        </div>
+      </div>
+      <div className="journey-column">
+        <h3><Award /> Certifications</h3>
+        <div className="cert-list">
+          <div className="cert-item"><span className="cert-icon"><Cloud /></span><div><h4>AWS Certified Cloud Practitioner</h4><p>Amazon Web Services</p></div><ArrowUpRight /></div>
+          <div className="cert-item"><span className="cert-icon"><Award /></span><div><h4>Salesforce Certified Agentforce Specialist</h4><p>Salesforce</p></div><ArrowUpRight /></div>
+        </div>
+        <div className="note-card"><BriefcaseBusiness /><p><b>Development experience</b><br />Web Developer Intern — Infotact Solutions (Jun 2025 – Oct 2025). Update or remove this entry if your current resume uses a different experience timeline.</p></div>
+      </div>
+    </div>
+  </div></section>;
+}
+
+function Contact() {
+  return <section className="section wrap contact-section" id="contact">
+    <div className="contact-panel">
+      <div className="contact-orb" />
+      <div className="contact-copy">
+        <span className="eyebrow">05 / GET IN TOUCH</span>
+        <h2>Have an idea?<br /><span className="gradient-text">Let's build it.</span></h2>
+        <p>I'm open to discussing web development opportunities, interesting projects and technology collaborations.</p>
+        <a className="button primary" href="mailto:your.email@example.com">Send me an email <ArrowUpRight size={17} /></a>
+      </div>
+      <div className="contact-details">
+        <div><Mail /><span><small>EMAIL</small><b>your.email@example.com</b></span></div>
+        <div><Github /><span><small>GITHUB</small><a href={GITHUB} target="_blank" rel="noreferrer">github.com/hemchand0809</a></span></div>
+        <div><MapPin /><span><small>LOCATION</small><b>India</b></span></div>
+      </div>
+    </div>
+  </section>;
+}
+
+export default function App() {
+  return <><Header /><main><Hero /><div className="hero-divider" /><About /><Skills /><Projects /><Journey /><Contact /></main>
+    <footer className="footer wrap"><a className="brand" href="#home"><span className="brand-mark">H.</span><span>HEMCHAND<span className="brand-dot">.</span></span></a><span>Designed & built with curiosity.</span><span className="mono">© {new Date().getFullYear()} SADAMSETTY HEMCHAND</span></footer>
+  </>;
+}

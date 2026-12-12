@@ -100,6 +100,17 @@ function Hero() {
     <motion.div className="hero-visual" initial={{ opacity: 0, scale: .88 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 1, delay: .15 }}>
       <div className="visual-ring ring-one" /><div className="visual-ring ring-two" />
       <Scene />
+      <div className="profile-3d" aria-label="Portrait of Sadamsetty Hemchand">
+        <div className="profile-halo halo-back" />
+        <div className="profile-frame">
+          <img src="/hemchand-profile.png" alt="Sadamsetty Hemchand" />
+          <div className="profile-gloss" />
+        </div>
+        <div className="profile-halo halo-front" />
+        <div className="orbit-dot dot-a" />
+        <div className="orbit-dot dot-b" />
+        <div className="orbit-dot dot-c" />
+      </div>
       <div className="visual-label label-top"><span className="tiny-dot" /> BUILD / ITERATE / IMPROVE</div>
       <div className="visual-label label-bottom">CREATIVE ENGINEERING <span>✳</span></div>
       <div className="floating-chip chip-a"><Code2 size={15} /> MERN STACK</div>

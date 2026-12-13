@@ -1,7 +1,7 @@
 import React, { useState, useRef } from "react";
 import { motion } from "framer-motion";
 import {
-  ArrowUpRight, Github, Linkedin, Mail, Menu, X, Download, ExternalLink,
+  ArrowUpRight, Github, Linkedin, Mail, Menu, X, ExternalLink,
   Code2, Cloud, Database, Terminal, Layers3, Cpu, MapPin, GraduationCap,
   Award, BriefcaseBusiness, ChevronDown
 } from "lucide-react";
@@ -102,13 +102,18 @@ function Hero() {
         <p className="hero-description">I build thoughtful digital experiences, practical web applications and technology that solves real-world problems.</p>
         <div className="hero-actions">
           <a className="button primary" href="#projects">Explore my work <ArrowUpRight size={17} /></a>
-          <a className="button secondary" href="/Hemchand-Resume.pdf" target="_blank" rel="noreferrer"><Download size={16} /> Resume</a>
+          <a className="button secondary" href="#journey"><BriefcaseBusiness size={16} /> My journey</a>
         </div>
         <div className="hero-socials">
           <a href={GITHUB} target="_blank" rel="noreferrer" aria-label="GitHub"><Github /></a>
           <a href="https://www.linkedin.com/" target="_blank" rel="noreferrer" aria-label="LinkedIn"><Linkedin /></a>
-          <a href="mailto:your.email@example.com" aria-label="Email"><Mail /></a>
+          <a href="mailto:hemchand265@gmail.com" aria-label="Email"><Mail /></a>
           <span className="social-line" /><span className="mono muted">BASED IN INDIA</span>
+        </div>
+        <div className="hero-proof" aria-label="Professional highlights">
+          <div><strong>8.0</strong><span>CGPA</span></div>
+          <div><strong>4+</strong><span>Projects</span></div>
+          <div><strong>AWS</strong><span>Certified</span></div>
         </div>
       </motion.div>
     </div>
@@ -227,10 +232,10 @@ function Contact() {
         <span className="eyebrow">05 / GET IN TOUCH</span>
         <h2>Have an idea?<br /><span className="gradient-text">Let's build it.</span></h2>
         <p>I'm open to discussing web development opportunities, interesting projects and technology collaborations.</p>
-        <a className="button primary" href="mailto:your.email@example.com">Send me an email <ArrowUpRight size={17} /></a>
+        <a className="button primary" href="mailto:hemchand265@gmail.com">Send me an email <ArrowUpRight size={17} /></a>
       </div>
       <div className="contact-details">
-        <div><Mail /><span><small>EMAIL</small><b>your.email@example.com</b></span></div>
+        <div><Mail /><span><small>EMAIL</small><b>hemchand265@gmail.com</b></span></div>
         <div><Github /><span><small>GITHUB</small><a href={GITHUB} target="_blank" rel="noreferrer">github.com/hemchand0809</a></span></div>
         <div><MapPin /><span><small>LOCATION</small><b>India</b></span></div>
       </div>
@@ -238,8 +243,29 @@ function Contact() {
   </section>;
 }
 
+function ScrollProgress() {
+  const [progress, setProgress] = useState(0);
+
+  React.useEffect(() => {
+    const updateProgress = () => {
+      const available = document.documentElement.scrollHeight - window.innerHeight;
+      setProgress(available > 0 ? (window.scrollY / available) * 100 : 0);
+    };
+    updateProgress();
+    window.addEventListener("scroll", updateProgress, { passive: true });
+    window.addEventListener("resize", updateProgress);
+    return () => {
+      window.removeEventListener("scroll", updateProgress);
+      window.removeEventListener("resize", updateProgress);
+    };
+  }, []);
+
+  return <div className="scroll-progress" aria-hidden="true"><span style={{ width: `${progress}%` }} /></div>;
+}
+
 export default function App() {
   return <><Header /><main><Hero /><div className="hero-divider" /><About /><Skills /><Projects /><Journey /><Contact /></main>
     <footer className="footer wrap"><a className="brand" href="#home"><span className="brand-mark">H.</span><span>HEMCHAND<span className="brand-dot">.</span></span></a><span>Designed & built with curiosity.</span><span className="mono">© {new Date().getFullYear()} SADAMSETTY HEMCHAND</span></footer>
+    <ScrollProgress />
   </>;
 }

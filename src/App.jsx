@@ -1,4 +1,4 @@
-import React, { useState, useRef } from "react";
+import React, { useState, useRef, useEffect } from "react";
 import { motion } from "framer-motion";
 import {
   ArrowUpRight, Github, Linkedin, Mail, Menu, X, ExternalLink,
@@ -263,8 +263,79 @@ function ScrollProgress() {
   return <div className="scroll-progress" aria-hidden="true"><span style={{ width: `${progress}%` }} /></div>;
 }
 
+function SignatureCursor() {
+  const dot = useRef(null);
+  const ring = useRef(null);
+
+  useEffect(() => {
+    let frame;
+    let mouseX = 0;
+    let mouseY = 0;
+    let ringX = 0;
+    let ringY = 0;
+
+    const move = (event) => {
+      mouseX = event.clientX;
+      mouseY = event.clientY;
+      if (dot.current) dot.current.style.transform = `translate3d(${mouseX}px, ${mouseY}px, 0)`;
+    };
+
+    const render = () => {
+      ringX += (mouseX - ringX) * 0.14;
+      ringY += (mouseY - ringY) * 0.14;
+      if (ring.current) ring.current.style.transform = `translate3d(${ringX}px, ${ringY}px, 0)`;
+      frame = requestAnimationFrame(render);
+    };
+
+    window.addEventListener("mousemove", move);
+    frame = requestAnimationFrame(render);
+    return () => {
+      window.removeEventListener("mousemove", move);
+      cancelAnimationFrame(frame);
+    };
+  }, []);
+
+  return <><div ref={dot} className="signature-cursor-dot" /><div ref={ring} className="signature-cursor-ring" /></>;
+}
+
+function BootSequence() {
+  const [visible, setVisible] = useState(true);
+  useEffect(() => {
+    const timer = window.setTimeout(() => setVisible(false), 1800);
+    return () => window.clearTimeout(timer);
+  }, []);
+  return visible ? <div className="boot-screen" aria-hidden="true">
+    <div className="boot-mark">HC<span>®</span></div>
+    <div className="boot-meta"><span>INITIALIZING PORTFOLIO</span><span>2026</span></div>
+    <div className="boot-track"><span /></div>
+  </div> : null;
+}
+
+function SectionIndex({ number, label }) {
+  return <div className="section-index" aria-hidden="true"><span>{number}</span><i /><b>{label}</b></div>;
+}
+
+function KineticStrip() {
+  const text = "DESIGN · ENGINEERING · CLOUD · CREATIVE TECHNOLOGY ·";
+  return <div className="kinetic-strip" aria-label="Creative capabilities">
+    <div>{text.repeat(3)}<span>{text.repeat(3)}</span></div>
+  </div>;
+}
+
 export default function App() {
-  return <><Header /><main><Hero /><div className="hero-divider" /><About /><Skills /><Projects /><Journey /><Contact /></main>
+  return <>
+    <BootSequence />
+    <SignatureCursor />
+    <Header />
+    <main>
+      <Hero />
+      <KineticStrip />
+      <About />
+      <Skills />
+      <Projects />
+      <Journey />
+      <Contact />
+    </main>
     <footer className="footer wrap"><a className="brand" href="#home"><span className="brand-mark">H.</span><span>HEMCHAND<span className="brand-dot">.</span></span></a><span>Designed & built with curiosity.</span><span className="mono">© {new Date().getFullYear()} SADAMSETTY HEMCHAND</span></footer>
     <ScrollProgress />
   </>;

@@ -185,38 +185,64 @@ function Projects() {
   const project = projects[active];
 
   return <section className="section projects-section wrap" id="projects">
-    <SectionHeading eyebrow="03 / PROJECTS" title={<>Projects.</>} />
-    <motion.div className="featured-project" key={project.number} variants={reveal} initial="hidden" whileInView="visible" viewport={{ once: true, amount: .15 }}>
-      <div className={`project-preview preview-${active}`}>
-        <div className="preview-toolbar"><span /><span /><span /></div>
-        <div className="preview-sidebar">
-          <b>{project.name.toUpperCase()}</b>
-          <i /><i /><i /><i /><i />
+    <SectionHeading eyebrow="03 / SELECTED WORK" title={<>Built for the<br /><span className="gradient-text">real world.</span></>} detail="A focused selection of products, experiments and engineering work." />
+
+    <motion.div className="project-showcase" key={project.number} variants={reveal} initial="hidden" whileInView="visible" viewport={{ once: true, amount: .15 }}>
+      <div className={`project-world world-${active}`}>
+        <div className="world-grid" />
+        <div className="world-glow" />
+        <div className="browser-shell">
+          <div className="browser-bar">
+            <div className="browser-dots"><span /><span /><span /></div>
+            <div className="browser-address">{project.name.toLowerCase()}.app</div>
+            <div className="browser-status">LIVE</div>
+          </div>
+          <div className="browser-body">
+            <aside className="app-rail">
+              <div className="app-logo">{project.name.slice(0, 1)}</div>
+              <span /><span /><span /><span />
+            </aside>
+            <div className="app-content">
+              <div className="app-heading"><div><small>OVERVIEW</small><b>{project.name}</b></div><i /></div>
+              <div className="app-metrics">
+                <div><small>USERS</small><strong>12.8K</strong><em>+18%</em></div>
+                <div><small>STATUS</small><strong>Stable</strong><em>99.9%</em></div>
+              </div>
+              <div className="app-panels">
+                <div className="chart-panel"><div className="chart-bars"><i /><i /><i /><i /><i /><i /><i /><i /></div></div>
+                <div className="activity-panel"><span /><span /><span /><span /></div>
+              </div>
+            </div>
+          </div>
         </div>
-        <div className="preview-canvas">
-          <div className="preview-orb" />
-          <div className="preview-panel panel-a" /><div className="preview-panel panel-b" /><div className="preview-panel panel-c" />
-        </div>
-        <div className="preview-caption"><span>{project.name} / UI</span><small>{String(active + 1).padStart(2, "0")} / {String(projects.length).padStart(2, "0")}</small></div>
-        <button className="preview-arrow preview-prev" onClick={() => setActive((active - 1 + projects.length) % projects.length)} aria-label="Previous project">‹</button>
-        <button className="preview-arrow preview-next" onClick={() => setActive((active + 1) % projects.length)} aria-label="Next project">›</button>
+        <div className="world-tag tag-one"><span /> SYSTEM ONLINE</div>
+        <div className="world-tag tag-two">{String(active + 1).padStart(2, "0")} / 04</div>
+        <button className="world-arrow arrow-prev" onClick={() => setActive((active - 1 + projects.length) % projects.length)} aria-label="Previous project">‹</button>
+        <button className="world-arrow arrow-next" onClick={() => setActive((active + 1) % projects.length)} aria-label="Next project">›</button>
       </div>
-      <div className="featured-copy">
-        <span className="featured-badge">{active === 0 ? "01 — FEATURED PROJECT" : `${String(active + 1).padStart(2, "0")} — SELECTED PROJECT`}</span>
+
+      <div className="project-copy">
+        <div className="project-index"><span>{project.number}</span><i /><small>FEATURED PROJECT</small></div>
         <h3>{project.name}</h3>
-        <p>{project.description}</p>
-        <div className="project-meta"><span>Project / 2026</span><span>{project.type}</span></div>
-        <div className="featured-features">
-          {project.tags.slice(0, 6).map((tag, i) => <div key={tag}><span>{String(i + 1).padStart(2, "0")}</span><b>{tag}</b></div>)}
+        <p className="project-type">{project.type}</p>
+        <p className="project-description">{project.description}</p>
+
+        <div className="project-highlights">
+          {project.tags.slice(0, 4).map((tag, i) => <div key={tag}><span>{String(i + 1).padStart(2, "0")}</span><b>{tag}</b></div>)}
         </div>
-        <div className="featured-built"><small>BUILT WITH</small><div>{project.tags.map(tag => <span key={tag}>{tag}</span>)}</div></div>
-        {project.link ? <a className="explore-code" href={project.link} target="_blank" rel="noreferrer"><span><Github /></span><b>{project.linkLabel}<small>Explore the source code</small></b><ArrowUpRight /></a> : <div className="explore-code is-private"><span><Layers3 /></span><b>Project details<small>Case study available on request</small></b></div>}
+
+        <div className="project-stack"><small>TECH STACK</small><div>{project.tags.map(tag => <span key={tag}>{tag}</span>)}</div></div>
+
+        <div className="project-actions">
+          {project.link && <a href={project.link} target="_blank" rel="noreferrer"><Github size={16} /><span><b>View source</b><small>Explore on GitHub</small></span><ArrowUpRight size={15} /></a>}
+          <span className="project-status"><span />{project.link ? "Repository available" : "Project in progress"}</span>
+        </div>
       </div>
     </motion.div>
-    <div className="project-thumbnails">
-      {projects.map((item, i) => <button key={item.number} className={i === active ? "active" : ""} onClick={() => setActive(i)}>
-        <div className={`thumbnail-art thumb-${i}`}><span>{item.number}</span></div>
-        <small>{item.name}</small>
+
+    <div className="project-selector" role="tablist" aria-label="Choose a project">
+      {projects.map((item, i) => <button key={item.number} role="tab" aria-selected={i === active} className={i === active ? "active" : ""} onClick={() => setActive(i)}>
+        <span>{item.number}</span><b>{item.name}</b><small>{item.type.split(" · ")[0]}</small>
       </button>)}
     </div>
   </section>;

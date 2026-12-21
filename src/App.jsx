@@ -13,6 +13,7 @@ const projects = [
     number: "01", name: "DeepSlot", type: "MERN STACK · APPOINTMENT PLATFORM",
     description: "A smart gateway for seamless preslot booking for property registration. Designed around citizen appointments, slot availability and Sub-Registrar office workflows.",
     tags: ["React", "Node.js", "Express", "MongoDB", "JWT"],
+    liveLink: "https://deep-slot-clean.vercel.app/",
     link: "https://github.com/hemchand0809/DeepSlot-Clean",
     linkLabel: "Source code"
   },
@@ -194,8 +195,8 @@ function Projects() {
         <div className="browser-shell">
           <div className="browser-bar">
             <div className="browser-dots"><span /><span /><span /></div>
-            <div className="browser-address">{project.name.toLowerCase()}.app</div>
-            <div className="browser-status">LIVE</div>
+            <div className="browser-address">{project.liveLink ? new URL(project.liveLink).hostname : `${project.name.toLowerCase()}.app`}</div>
+            <div className="browser-status">{project.liveLink ? "LIVE" : "CONCEPT"}</div>
           </div>
           <div className="browser-body">
             <aside className="app-rail">
@@ -215,7 +216,7 @@ function Projects() {
             </div>
           </div>
         </div>
-        <div className="world-tag tag-one"><span /> SYSTEM ONLINE</div>
+        <div className="world-tag tag-one"><span /> {project.liveLink ? "SYSTEM ONLINE" : "INTERFACE PREVIEW"}</div>
         <div className="world-tag tag-two">{String(active + 1).padStart(2, "0")} / 04</div>
         <button className="world-arrow arrow-prev" onClick={() => setActive((active - 1 + projects.length) % projects.length)} aria-label="Previous project">‹</button>
         <button className="world-arrow arrow-next" onClick={() => setActive((active + 1) % projects.length)} aria-label="Next project">›</button>
@@ -235,7 +236,8 @@ function Projects() {
 
         <div className="project-actions">
           {project.link && <a href={project.link} target="_blank" rel="noreferrer"><Github size={16} /><span><b>View source</b><small>Explore on GitHub</small></span><ArrowUpRight size={15} /></a>}
-          <span className="project-status"><span />{project.link ? "Repository available" : "Project in progress"}</span>
+          {project.liveLink && <a href={project.liveLink} target="_blank" rel="noreferrer" className="live-link"><ExternalLink size={16} /><span>Live demo</span><ArrowUpRight size={15} /></a>}
+          <span className="project-status"><span />{project.liveLink ? "Live deployment" : project.link ? "Repository available" : "Project in progress"}</span>
         </div>
       </div>
     </motion.div>

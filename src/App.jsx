@@ -38,10 +38,11 @@ const projects = [
 ];
 
 const skills = [
-  { group: "FRONTEND", icon: Code2, items: ["React.js", "JavaScript", "HTML5", "CSS3", "Tailwind CSS"] },
+  { group: "FRONTEND", icon: Code2, items: ["React.js", "JavaScript", "HTML5", "CSS3", "Bootstrap"] },
   { group: "BACKEND", icon: Terminal, items: ["Node.js", "Express.js", "REST APIs", "JWT Authentication"] },
-  { group: "DATABASE", icon: Database, items: ["MongoDB", "Mongoose"] },
-  { group: "CLOUD & TOOLS", icon: Cloud, items: ["AWS", "Git", "GitHub", "Vercel"] }
+  { group: "DATABASE", icon: Database, items: ["MongoDB", "MySQL", "Mongoose"] },
+  { group: "CLOUD & TOOLS", icon: Cloud, items: ["AWS", "Git", "GitHub", "Vercel", "VS Code"] },
+  { group: "AI / PRODUCTIVITY", icon: Cpu, items: ["Generative AI", "API Integration", "ChatGPT", "Gemini"] }
 ];
 
 const reveal = {
@@ -180,24 +181,44 @@ function Skills() {
 }
 
 function Projects() {
-  return <section className="section wrap" id="projects">
-    <SectionHeading eyebrow="03 / SELECTED WORK" title={<>Projects with a<br /><span className="gradient-text">purpose.</span></>} detail="A selection of applications and prototypes I've worked on." />
-    <div className="projects-list">
-      {projects.map((project, i) => <motion.article key={project.number} className="project-card" variants={reveal} initial="hidden" whileInView="visible" viewport={{ once: true, amount: .15 }}>
-        <div className="project-number">{project.number}</div>
-        <div className="project-content">
-          <span className="eyebrow">{project.type}</span>
-          <h3>{project.name}</h3>
-          <p>{project.description}</p>
-          <div className="project-tags">{project.tags.map(tag => <span key={tag}>{tag}</span>)}</div>
+  const [active, setActive] = useState(0);
+  const project = projects[active];
+
+  return <section className="section projects-section wrap" id="projects">
+    <SectionHeading eyebrow="03 / PROJECTS" title={<>Projects.</>} />
+    <motion.div className="featured-project" key={project.number} variants={reveal} initial="hidden" whileInView="visible" viewport={{ once: true, amount: .15 }}>
+      <div className={`project-preview preview-${active}`}>
+        <div className="preview-toolbar"><span /><span /><span /></div>
+        <div className="preview-sidebar">
+          <b>{project.name.toUpperCase()}</b>
+          <i /><i /><i /><i /><i />
         </div>
-        <div className="project-link">
-          {project.link ? <a href={project.link} target="_blank" rel="noreferrer" aria-label={`Open ${project.name}`}><ExternalLink /></a> : <span className="private-link"><Layers3 size={17} /></span>}
-          <small>{project.linkLabel}</small>
+        <div className="preview-canvas">
+          <div className="preview-orb" />
+          <div className="preview-panel panel-a" /><div className="preview-panel panel-b" /><div className="preview-panel panel-c" />
         </div>
-      </motion.article>)}
+        <div className="preview-caption"><span>{project.name} / UI</span><small>{String(active + 1).padStart(2, "0")} / {String(projects.length).padStart(2, "0")}</small></div>
+        <button className="preview-arrow preview-prev" onClick={() => setActive((active - 1 + projects.length) % projects.length)} aria-label="Previous project">‹</button>
+        <button className="preview-arrow preview-next" onClick={() => setActive((active + 1) % projects.length)} aria-label="Next project">›</button>
+      </div>
+      <div className="featured-copy">
+        <span className="featured-badge">{active === 0 ? "01 — FEATURED PROJECT" : `${String(active + 1).padStart(2, "0")} — SELECTED PROJECT`}</span>
+        <h3>{project.name}</h3>
+        <p>{project.description}</p>
+        <div className="project-meta"><span>Project / 2026</span><span>{project.type}</span></div>
+        <div className="featured-features">
+          {project.tags.slice(0, 6).map((tag, i) => <div key={tag}><span>{String(i + 1).padStart(2, "0")}</span><b>{tag}</b></div>)}
+        </div>
+        <div className="featured-built"><small>BUILT WITH</small><div>{project.tags.map(tag => <span key={tag}>{tag}</span>)}</div></div>
+        {project.link ? <a className="explore-code" href={project.link} target="_blank" rel="noreferrer"><span><Github /></span><b>{project.linkLabel}<small>Explore the source code</small></b><ArrowUpRight /></a> : <div className="explore-code is-private"><span><Layers3 /></span><b>Project details<small>Case study available on request</small></b></div>}
+      </div>
+    </motion.div>
+    <div className="project-thumbnails">
+      {projects.map((item, i) => <button key={item.number} className={i === active ? "active" : ""} onClick={() => setActive(i)}>
+        <div className={`thumbnail-art thumb-${i}`}><span>{item.number}</span></div>
+        <small>{item.name}</small>
+      </button>)}
     </div>
-    <div className="github-banner"><div><Github /><span><b>More code on GitHub</b><small>Explore repositories and experiments.</small></span></div><a href={GITHUB} target="_blank" rel="noreferrer">Visit GitHub <ArrowUpRight size={16} /></a></div>
   </section>;
 }
 

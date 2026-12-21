@@ -5,6 +5,7 @@ import {
   Code2, Cloud, Database, Terminal, Layers3, Cpu, MapPin, GraduationCap,
   Award, BriefcaseBusiness, ChevronDown
 } from "lucide-react";
+import { Analytics } from "@vercel/analytics/react";
 import Scene from "./components/Scene";
 
 const GITHUB = "https://github.com/hemchand0809";
@@ -338,5 +339,6 @@ export default function App() {
     </main>
     <footer className="footer wrap"><a className="brand" href="#home"><span className="brand-mark">H.</span><span>HEMCHAND<span className="brand-dot">.</span></span></a><span>Designed & built with curiosity.</span><span className="mono">© {new Date().getFullYear()} SADAMSETTY HEMCHAND</span></footer>
     <ScrollProgress />
+    <Analytics />
   </>;
 }
